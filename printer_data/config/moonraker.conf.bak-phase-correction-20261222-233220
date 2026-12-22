@@ -1,0 +1,141 @@
+[server]
+host: 0.0.0.0
+port: 7125
+klippy_uds_address: /home/isa/printer_data/comms/klippy.sock
+
+[authorization]
+trusted_clients:
+    10.148.0.0/16
+    10.0.0.0/8
+    127.0.0.0/8
+    169.254.0.0/16
+    172.16.0.0/12
+    192.168.0.0/16
+    FC00::/7
+    FE80::/10
+    ::1/128
+cors_domains:
+    *.lan
+    *.local
+    *://localhost
+    *://localhost:*
+    *://my.mainsail.xyz
+    *://app.fluidd.xyz
+
+[octoprint_compat]
+
+[history]
+
+[file_manager]
+enable_object_processing: True
+
+[timelapse]
+enabled: True
+##   Following basic configuration is default to most images and don't need
+##   to be changed in most scenarios. Only uncomment and change it if your
+##   Image differ from standart installations. In most common scenarios 
+##   a User only need [timelapse] in their configuration.
+#output_path: ~/timelapse/
+##   Directory where the generated video will be saved
+#frame_path: /tmp/timelapse/
+##   Directory where the temporary frames are saved
+#ffmpeg_binary_path: /usr/bin/ffmpeg
+##   Directory where ffmpeg is installed
+
+[update_manager]
+channel: dev
+refresh_interval: 168
+
+[update_manager klipper]
+type: git_repo
+path: ~/klipper
+origin: https://github.com/KalicoCrew/kalico.git
+is_system_service: klipper
+primary_branch: main
+managed_services: klipper
+channel: dev
+
+[update_manager fluidd]
+path: /home/isa/fluidd
+repo: fluidd-core/fluidd
+channel: stable
+type: web
+persistent_files:
+    config.json
+
+[update_manager klipper_auto_speed]
+type: git_repo
+path: ~/klipper_auto_speed
+origin: https://github.com/anonoei/klipper_auto_speed.git
+primary_branch: main
+install_script: install.sh
+managed_services: klipper
+
+[update_manager mainsail-config]
+managed_services: klipper
+origin: https://github.com/mainsail-crew/mainsail-config.git
+path: /home/isa/mainsail-config
+primary_branch: master
+type: git_repo
+
+[update_manager mainsail]
+path: /home/isa/mainsail
+repo: mainsail-crew/mainsail
+channel: stable
+type: web
+persistent_files:
+    config.json
+
+[update_manager crowsnest]
+type: git_repo
+path: ~/crowsnest
+origin: https://github.com/mainsail-crew/crowsnest.git
+primary_branch: v5
+managed_services: crowsnest
+system_dependencies: system-dependencies.json
+virtualenv: ~/crowsnest-env
+requirements: requirements.txt
+
+[update_manager timelapse]
+type: git_repo
+primary_branch: main
+path: ~/moonraker-timelapse
+origin: https://github.com/mainsail-crew/moonraker-timelapse.git
+managed_services: klipper moonraker
+
+[update_manager z_calibration]
+type: git_repo
+path: /home/isa/klipper_z_calibration
+origin: https://github.com/protoloft/klipper_z_calibration.git
+managed_services: klipper
+
+[update_manager KlipperScreen]
+install_script: /home/isa/KlipperScreen/scripts/KlipperScreen-install.sh
+requirements: /home/isa/KlipperScreen/scripts/KlipperScreen-requirements.txt
+env: /home/isa/.KlipperScreen-env/bin/python
+managed_services: KlipperScreen
+origin: https://github.com/KlipperScreen/KlipperScreen.git
+path: /home/isa/KlipperScreen
+type: git_repo
+
+# HelixScreen Update Manager
+# Added by HelixScreen installer - enables one-click updates from Mainsail/Fluidd
+# NOTE: type: web is used instead of type: zip as a workaround for
+# mainsail-crew/mainsail#2444 (zip type always shows UP-TO-DATE).
+# A systemd path unit handles service restart after Moonraker extracts the update.
+
+[update_manager helixscreen]
+type: web
+channel: stable
+repo: prestonbrown/helixscreen
+path: /home/isa/helixscreen
+## Klippain Shake&Tune automatic update management
+[update_manager Klippain-ShakeTune]
+type: git_repo
+origin: https://github.com/Frix-x/klippain-shaketune.git
+path: ~/klippain_shaketune
+virtualenv: /home/isa/klippy-env
+requirements: requirements.txt
+system_dependencies: system-dependencies.json
+primary_branch: main
+managed_services: klipper
